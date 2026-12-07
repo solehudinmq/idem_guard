@@ -5,17 +5,17 @@ require_relative "lib/idem_guard/version"
 Gem::Specification.new do |spec|
   spec.name = "idem_guard"
   spec.version = IdemGuard::VERSION
-  spec.authors = ["solehDEV"]
+  spec.authors = ["solehudinmq"]
   spec.email = ["solehudinmq@gmail.com"]
 
-  spec.summary = "TODO: Write a short summary, because RubyGems requires one."
-  spec.description = "TODO: Write a longer description or delete this line."
-  spec.homepage = "TODO: Put your gem's website or public repo URL here."
-  spec.required_ruby_version = ">= 3.2.0"
-  spec.metadata["allowed_push_host"] = "TODO: Set to your gem server 'https://example.com'"
+  spec.summary = "Distributed idempotency gem for Ruby and microservices."
+  spec.description = "Provides atomic Redis locking, separate lock/result TTLs, payload fingerprinting, and Rack middleware for idempotent operations."
+  spec.homepage = "https://github.com/solehudinmq/idem_guard"
+  spec.required_ruby_version = ">= 3.0.0"
+  spec.metadata["allowed_push_host"] = "https://rubygems.org"
   spec.metadata["homepage_uri"] = spec.homepage
-  spec.metadata["source_code_uri"] = "TODO: Put your gem's public repo URL here."
-  spec.metadata["changelog_uri"] = "TODO: Put your gem's CHANGELOG.md URL here."
+  spec.metadata["source_code_uri"] = spec.homepage
+  spec.metadata["changelog_uri"] = "#{spec.homepage}/blob/main/CHANGELOG.md"
 
   # Uncomment the line below to require MFA for gem pushes.
   # This helps protect your gem from supply chain attacks by ensuring
@@ -41,4 +41,7 @@ Gem::Specification.new do |spec|
 
   # For more information and examples about making a new gem, check out our
   # guide at: https://guides.rubygems.org/make-your-own-gem/
+  
+  spec.add_dependency "rack", ">= 2.2", "< 4.0"
+  spec.add_dependency "redis", ">= 4.8", "< 6.0"
 end
