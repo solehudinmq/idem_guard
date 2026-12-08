@@ -10,4 +10,4 @@
 # rspec failure tracking
 .rspec_status
 
-example/sinatra_app/db/*.sqlite3
+example/sinatra_app/db
