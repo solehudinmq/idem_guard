@@ -14,4 +14,4 @@ example/sinatra_app/db/*.sqlite3*
 
 example/rails_app/storage/*.sqlite3*
 example/rails_app/log/*.log
-example/rails_app/tmp/*
+example/rails_app/tmp
