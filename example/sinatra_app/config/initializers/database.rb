@@ -7,6 +7,9 @@ module AppDatabase
   DB_PATH = ENV.fetch("SQLITE_DB_PATH", File.expand_path("../../db/payments.sqlite3", __dir__))
 
   class << self
+    # Returns the shared SQLite connection, creating it once in a thread-safe manner.
+    #
+    # @return [SQLite3::Database] the application database connection
     def connection
       @mutex ||= Mutex.new
       @mutex.synchronize do
@@ -14,6 +17,7 @@ module AppDatabase
       end
     end
 
+    # Closes and clears the shared connection so tests can initialize it again.
     def reset_for_test!
       @mutex ||= Mutex.new
       @mutex.synchronize do
@@ -24,6 +28,9 @@ module AppDatabase
 
     private
 
+    # Creates the SQLite database connection, configures it, and ensures the payments table exists.
+    #
+    # @return [SQLite3::Database] the configured database connection
     def build_connection
       FileUtils.mkdir_p(File.dirname(DB_PATH))
       db = SQLite3::Database.new(DB_PATH)

@@ -9,10 +9,12 @@ class BillingApp < Sinatra::Base
   set :show_exceptions, false
   DB_INSERT_COUNTER = { count: 0 }
 
+  # Sets the default response content type for all requests.
   before do
     content_type :json
   end
 
+  # Returns a basic health status and the configured service name.
   get "/health" do
     JSON.generate({
       status: "ok",
@@ -20,7 +22,7 @@ class BillingApp < Sinatra::Base
     })
   end
 
-  # Cek jumlah row di SQLite dan jumlah eksekusi INSERT aktual
+  # Returns payment rows and the number of INSERT statements executed by this process.
   get "/payments" do
     rows = AppDatabase.connection.execute(
       "SELECT id, payment_id, tenant_id, idempotency_key, order_id, amount, currency, status, created_at FROM payments ORDER BY id DESC"
@@ -33,6 +35,8 @@ class BillingApp < Sinatra::Base
     })
   end
 
+  # Creates a payment from the JSON request body and returns the created payment.
+  # Invalid JSON, invalid fields, and database constraint violations produce error responses.
   post "/payments" do
     raw_body       = read_json_body
     payload        = JSON.parse(raw_body)
@@ -81,6 +85,9 @@ class BillingApp < Sinatra::Base
 
   private
 
+  # Reads the request body, rewinding the input stream when supported.
+  #
+  # @return [String] the request body, or an empty string when no body is available
   def read_json_body
     request.body.rewind if request.body.respond_to?(:rewind)
     body = request.body.read

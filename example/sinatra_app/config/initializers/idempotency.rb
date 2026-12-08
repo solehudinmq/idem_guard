@@ -12,9 +12,18 @@ redis_client = Redis.new(
 )
 
 IdemGuard.configure do |config|
+  # Prefixes generated Redis keys to separate this app's idempotency records.
   config.namespace   = "idem:v1"
-  config.lock_ttl    = 90       # Lock lepas otomatis jika worker crash
-  config.result_ttl  = 86_400   # Hasil tersimpan 24 jam
+
+  # Releases an in-progress operation's lock after 90 seconds if its worker stops unexpectedly.
+  config.lock_ttl    = 90
+
+  # Keeps completed operation results available for 24 hours.
+  config.result_ttl  = 86_400
+
+  # Reads the idempotency key from this Rack environment header.
   config.header_name = "HTTP_IDEMPOTENCY_KEY"
+
+  # Uses Redis to persist locks and completed operation results.
   config.store       = IdemGuard::Stores::RedisStore.new(redis_client)
 end

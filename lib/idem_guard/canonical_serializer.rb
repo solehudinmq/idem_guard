@@ -6,6 +6,11 @@ module IdemGuard
   module CanonicalSerializer
     module_function
 
+    # Recursively converts hashes to a deterministic form by stringifying and sorting keys.
+    # Arrays are normalized element by element; other values are returned unchanged.
+    #
+    # @param obj [Object] the value to normalize
+    # @return [Object] the normalized value
     def normalize(obj)
       case obj
       when Hash
@@ -20,6 +25,10 @@ module IdemGuard
       end
     end
 
+    # Serializes a value for stable comparison, preserving strings and nil as-is.
+    #
+    # @param obj [Object, nil] the value to serialize
+    # @return [String, nil] the original string, JSON representation, or nil
     def dump(obj)
       return nil if obj.nil?
       return obj if obj.is_a?(String)
