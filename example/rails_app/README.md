@@ -1,24 +1,37 @@
-# README
+# SETUP
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+* cd example/rails_app
 
-Things you may want to cover:
+* bundle install
 
-* Ruby version
+* bin/rails db:migrate
 
-* System dependencies
+* rails s
 
-* Configuration
+# HOW TO TEST
 
-* Database creation
+* First create request :
+    
+```bash
+curl -i -X POST http://localhost:3000/api/v1/payments \
+        -H "Content-Type: application/json" \
+        -H "Idempotency-Key: 550e8400-e29b-41d4-a716-446655440000" \
+        -H "X-Tenant-Id: tenant-rails-01" \
+        -d '{"order_id":"ORD-RAILS-100","amount":200000,"currency":"IDR"}'
+```
 
-* Database initialization
+* Retry create request (with the same Idempotency-Key and body) : 
 
-* How to run the test suite
+```bash
+curl -i -X POST http://localhost:3000/api/v1/payments \
+        -H "Content-Type: application/json" \
+        -H "Idempotency-Key: 550e8400-e29b-41d4-a716-446655440000" \
+        -H "X-Tenant-Id: tenant-rails-01" \
+        -d '{"order_id":"ORD-RAILS-100","amount":200000,"currency":"IDR"}'
+```
 
-* Services (job queues, cache servers, search engines, etc.)
+* Check all data :
 
-* Deployment instructions
-
-* ...
+```bash
+curl -s "http://localhost:3000/api/v1/payments?tenant_id=tenant-rails-01&page=1&per_page=10"
+```
