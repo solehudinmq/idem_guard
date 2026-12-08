@@ -1,0 +1,189 @@
+  [1m[35m (5.4ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" varchar NOT NULL PRIMARY KEY)[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" varchar NOT NULL PRIMARY KEY, "value" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL)[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.0ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[36mActiveRecord::InternalMetadata Create (0.1ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2026-12-08 15:23:54.049555', '2026-12-08 15:23:54.049558') RETURNING "key"[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Migrating to CreatePayments (20261208151646)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mbegin transaction[0m
+  [1m[35m (0.5ms)[0m  [1m[35mCREATE TABLE "payments" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "payment_id" varchar NOT NULL, "tenant_id" varchar NOT NULL, "idempotency_key" varchar NOT NULL, "order_id" varchar NOT NULL, "amount" integer NOT NULL, "currency" varchar DEFAULT 'IDR' NOT NULL, "status" varchar DEFAULT 'captured' NOT NULL, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL)[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_payments_on_payment_id" ON "payments" ("payment_id")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_payments_on_tenant_id_and_idempotency_key" ON "payments" ("tenant_id", "idempotency_key")[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20261208151646') RETURNING "version"[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mcommit transaction[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Started POST "/api/v1/payments" for ::1 at 2026-12-08 22:24:47 +0700
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by Api::V1::PaymentsController#create as */*
+  Parameters: {"order_id"=>"ORD-RAILS-100", "amount"=>200000, "currency"=>"IDR", "payment"=>{"order_id"=>"ORD-RAILS-100", "amount"=>200000, "currency"=>"IDR"}}
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mbegin transaction[0m
+  ↳ app/services/payment_processor.rb:25:in `block (2 levels) in call'
+  [1m[36mPayment Create (0.2ms)[0m  [1m[32mINSERT INTO "payments" ("payment_id", "tenant_id", "idempotency_key", "order_id", "amount", "currency", "status", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["payment_id", "pay_8655913432f5"], ["tenant_id", "tenant-rails-01"], ["idempotency_key", "[FILTERED]"], ["order_id", "ORD-RAILS-100"], ["amount", 200000], ["currency", "IDR"], ["status", "captured"], ["created_at", "2026-12-08 15:24:47.976852"], ["updated_at", "2026-12-08 15:24:47.976852"]]
+  ↳ app/services/payment_processor.rb:25:in `block (2 levels) in call'
+  [1m[36mTRANSACTION (9.0ms)[0m  [1m[36mcommit transaction[0m
+  ↳ app/services/payment_processor.rb:24:in `block in call'
+Completed 201 Created in 32ms (Views: 0.1ms | ActiveRecord: 10.5ms | Allocations: 43165)
+
+
+Started POST "/api/v1/payments" for ::1 at 2026-12-08 22:24:50 +0700
+Started POST "/api/v1/payments" for ::1 at 2026-12-08 22:30:27 +0700
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by Api::V1::PaymentsController#create as */*
+  Parameters: {"order_id"=>"ORD-RAILS-100", "amount"=>200000, "currency"=>"IDR", "payment"=>{"order_id"=>"ORD-RAILS-100", "amount"=>200000, "currency"=>"IDR"}}
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mbegin transaction[0m
+  ↳ app/services/payment_processor.rb:25:in `block (2 levels) in call'
+  [1m[36mPayment Create (0.2ms)[0m  [1m[32mINSERT INTO "payments" ("payment_id", "tenant_id", "idempotency_key", "order_id", "amount", "currency", "status", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["payment_id", "pay_06b1d56300e5"], ["tenant_id", "tenant-rails-01"], ["idempotency_key", "[FILTERED]"], ["order_id", "ORD-RAILS-100"], ["amount", 200000], ["currency", "IDR"], ["status", "captured"], ["created_at", "2026-12-08 15:30:27.503834"], ["updated_at", "2026-12-08 15:30:27.503834"]]
+  ↳ app/services/payment_processor.rb:25:in `block (2 levels) in call'
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mrollback transaction[0m
+  ↳ app/services/payment_processor.rb:24:in `block in call'
+Completed 409 Conflict in 12ms (Views: 0.1ms | ActiveRecord: 1.5ms | Allocations: 42045)
+
+
+Started POST "/api/v1/payments" for ::1 at 2026-12-08 22:30:52 +0700
+  [1m[35m (5.3ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" varchar NOT NULL PRIMARY KEY)[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" varchar NOT NULL PRIMARY KEY, "value" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL)[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  
+ActiveRecord::PendingMigrationError (
+
+Migrations are pending. To resolve this issue, run:
+
+        bin/rails db:migrate
+
+You have 1 pending migration:
+
+db/migrate/20261208151646_create_payments.rb
+
+
+):
+  
+activerecord (7.1.6) lib/active_record/migration.rb:755:in `check_pending_migrations'
+activerecord (7.1.6) lib/active_record/migration.rb:644:in `block (2 levels) in call'
+activesupport (7.1.6) lib/active_support/file_update_checker.rb:85:in `execute'
+activerecord (7.1.6) lib/active_record/migration.rb:649:in `block in call'
+activerecord (7.1.6) lib/active_record/migration.rb:641:in `synchronize'
+activerecord (7.1.6) lib/active_record/migration.rb:641:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/callbacks.rb:29:in `block in call'
+activesupport (7.1.6) lib/active_support/callbacks.rb:101:in `run_callbacks'
+actionpack (7.1.6) lib/action_dispatch/middleware/callbacks.rb:28:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/executor.rb:14:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/actionable_exceptions.rb:16:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/debug_exceptions.rb:29:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/show_exceptions.rb:31:in `call'
+railties (7.1.6) lib/rails/rack/logger.rb:37:in `call_app'
+railties (7.1.6) lib/rails/rack/logger.rb:24:in `block in call'
+activesupport (7.1.6) lib/active_support/tagged_logging.rb:139:in `block in tagged'
+activesupport (7.1.6) lib/active_support/tagged_logging.rb:39:in `tagged'
+activesupport (7.1.6) lib/active_support/tagged_logging.rb:139:in `tagged'
+activesupport (7.1.6) lib/active_support/broadcast_logger.rb:241:in `method_missing'
+railties (7.1.6) lib/rails/rack/logger.rb:24:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/remote_ip.rb:92:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/request_id.rb:28:in `call'
+rack (3.2.9) lib/rack/runtime.rb:24:in `call'
+activesupport (7.1.6) lib/active_support/cache/strategy/local_cache_middleware.rb:29:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/server_timing.rb:59:in `block in call'
+actionpack (7.1.6) lib/action_dispatch/middleware/server_timing.rb:24:in `collect_events'
+actionpack (7.1.6) lib/action_dispatch/middleware/server_timing.rb:58:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/executor.rb:14:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/static.rb:25:in `call'
+rack (3.2.9) lib/rack/sendfile.rb:131:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/host_authorization.rb:141:in `call'
+railties (7.1.6) lib/rails/engine.rb:536:in `call'
+puma (8.1.4) lib/puma/configuration.rb:313:in `call'
+puma (8.1.4) lib/puma/response.rb:82:in `block in handle_request'
+puma (8.1.4) lib/puma/thread_pool.rb:445:in `with_force_shutdown'
+puma (8.1.4) lib/puma/response.rb:81:in `handle_request'
+puma (8.1.4) lib/puma/server.rb:560:in `process_client'
+puma (8.1.4) lib/puma/server.rb:268:in `block in run'
+puma (8.1.4) lib/puma/thread_pool.rb:246:in `block in spawn_thread'
+  [1m[36mActiveRecord::InternalMetadata Load (0.1ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[36mActiveRecord::InternalMetadata Create (8.5ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2026-12-08 15:31:10.812125', '2026-12-08 15:31:10.812127') RETURNING "key"[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Migrating to CreatePayments (20261208151646)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mbegin transaction[0m
+  [1m[35m (0.5ms)[0m  [1m[35mCREATE TABLE "payments" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "payment_id" varchar NOT NULL, "tenant_id" varchar NOT NULL, "idempotency_key" varchar NOT NULL, "order_id" varchar NOT NULL, "amount" integer NOT NULL, "currency" varchar DEFAULT 'IDR' NOT NULL, "status" varchar DEFAULT 'captured' NOT NULL, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL)[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_payments_on_payment_id" ON "payments" ("payment_id")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_payments_on_tenant_id_and_idempotency_key" ON "payments" ("tenant_id", "idempotency_key")[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20261208151646') RETURNING "version"[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mcommit transaction[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Started POST "/api/v1/payments" for ::1 at 2026-12-08 22:31:15 +0700
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by Api::V1::PaymentsController#create as */*
+  Parameters: {"order_id"=>"ORD-RAILS-100", "amount"=>200000, "currency"=>"IDR", "payment"=>{"order_id"=>"ORD-RAILS-100", "amount"=>200000, "currency"=>"IDR"}}
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mbegin transaction[0m
+  ↳ app/services/payment_processor.rb:25:in `block (2 levels) in call'
+  [1m[36mPayment Create (0.1ms)[0m  [1m[32mINSERT INTO "payments" ("payment_id", "tenant_id", "idempotency_key", "order_id", "amount", "currency", "status", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["payment_id", "pay_28f58b4c4e37"], ["tenant_id", "tenant-rails-01"], ["idempotency_key", "[FILTERED]"], ["order_id", "ORD-RAILS-100"], ["amount", 200000], ["currency", "IDR"], ["status", "captured"], ["created_at", "2026-12-08 15:31:15.782995"], ["updated_at", "2026-12-08 15:31:15.782995"]]
+  ↳ app/services/payment_processor.rb:25:in `block (2 levels) in call'
+  [1m[36mTRANSACTION (6.5ms)[0m  [1m[36mcommit transaction[0m
+  ↳ app/services/payment_processor.rb:24:in `block in call'
+Completed 201 Created in 18ms (Views: 0.1ms | ActiveRecord: 8.0ms | Allocations: 41984)
+
+
+Started POST "/api/v1/payments" for ::1 at 2026-12-08 22:31:17 +0700
+Started GET "/api/v1/payments?tenant_id=tenant-rails-01&page=1&per_page=10" for ::1 at 2026-12-08 22:31:23 +0700
+Processing by Api::V1::PaymentsController#index as */*
+  Parameters: {"tenant_id"=>"tenant-rails-01", "page"=>"1", "per_page"=>"10"}
+  [1m[36mPayment Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "payments" WHERE "payments"."tenant_id" = ?[0m  [["tenant_id", "tenant-rails-01"]]
+  ↳ app/controllers/api/v1/payments_controller.rb:14:in `index'
+  [1m[36mPayment Load (0.1ms)[0m  [1m[34mSELECT "payments".* FROM "payments" WHERE "payments"."tenant_id" = ? ORDER BY "payments"."created_at" DESC LIMIT ? OFFSET ?[0m  [["tenant_id", "tenant-rails-01"], ["LIMIT", 10], ["OFFSET", 0]]
+  ↳ app/controllers/api/v1/payments_controller.rb:18:in `map'
+Completed 200 OK in 6ms (Views: 0.1ms | ActiveRecord: 0.2ms | Allocations: 5332)
+
+
+  [1m[35m (1.1ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" varchar NOT NULL PRIMARY KEY)[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" varchar NOT NULL PRIMARY KEY, "value" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL)[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.0ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[36mActiveRecord::InternalMetadata Create (0.1ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2026-12-08 15:43:42.456774', '2026-12-08 15:43:42.456777') RETURNING "key"[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Migrating to CreatePayments (20261208151646)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mbegin transaction[0m
+  [1m[35m (0.5ms)[0m  [1m[35mCREATE TABLE "payments" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "payment_id" varchar NOT NULL, "tenant_id" varchar NOT NULL, "idempotency_key" varchar NOT NULL, "order_id" varchar NOT NULL, "amount" integer NOT NULL, "currency" varchar DEFAULT 'IDR' NOT NULL, "status" varchar DEFAULT 'captured' NOT NULL, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL)[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_payments_on_payment_id" ON "payments" ("payment_id")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_payments_on_tenant_id_and_idempotency_key" ON "payments" ("tenant_id", "idempotency_key")[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20261208151646') RETURNING "version"[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mcommit transaction[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Started GET "/api/v1/payments?tenant_id=tenant-rails-01&page=1&per_page=10" for ::1 at 2026-12-08 22:43:53 +0700
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by Api::V1::PaymentsController#index as */*
+  Parameters: {"tenant_id"=>"tenant-rails-01", "page"=>"1", "per_page"=>"10"}
+  [1m[36mPayment Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "payments" WHERE "payments"."tenant_id" = ?[0m  [["tenant_id", "tenant-rails-01"]]
+  ↳ app/controllers/api/v1/payments_controller.rb:14:in `index'
+  [1m[36mPayment Load (0.1ms)[0m  [1m[34mSELECT "payments".* FROM "payments" WHERE "payments"."tenant_id" = ? ORDER BY "payments"."created_at" DESC LIMIT ? OFFSET ?[0m  [["tenant_id", "tenant-rails-01"], ["LIMIT", 10], ["OFFSET", 0]]
+  ↳ app/controllers/api/v1/payments_controller.rb:18:in `map'
+Completed 200 OK in 13ms (Views: 0.1ms | ActiveRecord: 1.0ms | Allocations: 33411)
+
+
+Started GET "/api/v1/payments?tenant_id=tenant-rails-01&page=1&per_page=10" for ::1 at 2026-12-08 22:43:56 +0700
+Processing by Api::V1::PaymentsController#index as */*
+  Parameters: {"tenant_id"=>"tenant-rails-01", "page"=>"1", "per_page"=>"10"}
+  [1m[36mPayment Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "payments" WHERE "payments"."tenant_id" = ?[0m  [["tenant_id", "tenant-rails-01"]]
+  ↳ app/controllers/api/v1/payments_controller.rb:14:in `index'
+  [1m[36mPayment Load (0.1ms)[0m  [1m[34mSELECT "payments".* FROM "payments" WHERE "payments"."tenant_id" = ? ORDER BY "payments"."created_at" DESC LIMIT ? OFFSET ?[0m  [["tenant_id", "tenant-rails-01"], ["LIMIT", 10], ["OFFSET", 0]]
+  ↳ app/controllers/api/v1/payments_controller.rb:18:in `map'
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.2ms | Allocations: 1186)
+
+
+Started POST "/api/v1/payments" for ::1 at 2026-12-08 22:44:02 +0700
+Processing by Api::V1::PaymentsController#create as */*
+  Parameters: {"order_id"=>"ORD-RAILS-100", "amount"=>200000, "currency"=>"IDR", "payment"=>{"order_id"=>"ORD-RAILS-100", "amount"=>200000, "currency"=>"IDR"}}
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mbegin transaction[0m
+  ↳ app/services/payment_processor.rb:25:in `block (2 levels) in call'
+  [1m[36mPayment Create (0.1ms)[0m  [1m[32mINSERT INTO "payments" ("payment_id", "tenant_id", "idempotency_key", "order_id", "amount", "currency", "status", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["payment_id", "pay_ef42e62f50ce"], ["tenant_id", "tenant-rails-01"], ["idempotency_key", "[FILTERED]"], ["order_id", "ORD-RAILS-100"], ["amount", 200000], ["currency", "IDR"], ["status", "captured"], ["created_at", "2026-12-08 15:44:02.809220"], ["updated_at", "2026-12-08 15:44:02.809220"]]
+  ↳ app/services/payment_processor.rb:25:in `block (2 levels) in call'
+  [1m[36mTRANSACTION (2.9ms)[0m  [1m[36mcommit transaction[0m
+  ↳ app/services/payment_processor.rb:24:in `block in call'
+Completed 201 Created in 21ms (Views: 0.1ms | ActiveRecord: 3.7ms | Allocations: 22597)
+
+
+Started POST "/api/v1/payments" for ::1 at 2026-12-08 22:44:04 +0700
+Started GET "/api/v1/payments?tenant_id=tenant-rails-01&page=1&per_page=10" for ::1 at 2026-12-08 22:44:09 +0700
+Processing by Api::V1::PaymentsController#index as */*
+  Parameters: {"tenant_id"=>"tenant-rails-01", "page"=>"1", "per_page"=>"10"}
+  [1m[36mPayment Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "payments" WHERE "payments"."tenant_id" = ?[0m  [["tenant_id", "tenant-rails-01"]]
+  ↳ app/controllers/api/v1/payments_controller.rb:14:in `index'
+  [1m[36mPayment Load (0.1ms)[0m  [1m[34mSELECT "payments".* FROM "payments" WHERE "payments"."tenant_id" = ? ORDER BY "payments"."created_at" DESC LIMIT ? OFFSET ?[0m  [["tenant_id", "tenant-rails-01"], ["LIMIT", 10], ["OFFSET", 0]]
+  ↳ app/controllers/api/v1/payments_controller.rb:18:in `map'
+Completed 200 OK in 2ms (Views: 0.1ms | ActiveRecord: 0.2ms | Allocations: 1317)
+
+

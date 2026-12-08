@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  payment_id: MyString
+  tenant_id: MyString
+  idempotency_key: MyString
+  order_id: MyString
+  amount: 1
+  currency: MyString
+  status: MyString
+
+two:
+  payment_id: MyString
+  tenant_id: MyString
+  idempotency_key: MyString
+  order_id: MyString
+  amount: 1
+  currency: MyString
+  status: MyString
